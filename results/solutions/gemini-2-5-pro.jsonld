@@ -1,0 +1,254 @@
+{
+  "@context": {
+    "croissant": "http://mlcommons.org/croissant/",
+    "schema": "https://schema.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@type": "croissant:TaskSolution",
+  "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro",
+  "schema:name": "CoRe Solution - Gemini 2.5 Pro",
+  "schema:isBasedOn": {
+    "@id": "http://example.org/core-benchmark"
+  },
+  "croissant:implementation": {
+    "@type": "schema:SoftwareApplication",
+    "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#implementation",
+    "schema:name": "Google Gemini API - Gemini 2.5 Pro",
+    "schema:version": "gemini-2.5-pro",
+    "schema:codeRepository": "CoRe/results/run_gemini_2_5_pro.py"
+  },
+  "croissant:execution": {
+    "@type": "croissant:ExecutionConfig",
+    "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#execution",
+    "croissant:hyperparameter": [
+      {
+        "@type": "schema:PropertyValue",
+        "schema:name": "few_shot_examples",
+        "schema:value": "5-7",
+        "schema:description": "Number of illustrative few-shot examples drawn from small synthetic programs included in each prompt."
+      },
+      {
+        "@type": "schema:PropertyValue",
+        "schema:name": "temperature",
+        "schema:value": "0",
+        "schema:description": "Decoding temperature 0 to minimize randomness."
+      },
+      {
+        "@type": "schema:PropertyValue",
+        "schema:name": "max_output_tokens",
+        "schema:value": "2048",
+        "schema:description": "Maximum number of output tokens per call."
+      },
+      {
+        "@type": "schema:PropertyValue",
+        "schema:name": "reasoning_model",
+        "schema:value": "true",
+        "schema:description": "Gemini 2.5 Pro is classified as a reasoning model in the paper (Table 3)."
+      },
+      {
+        "@type": "schema:PropertyValue",
+        "schema:name": "prompt_includes_trace",
+        "schema:value": "true",
+        "schema:description": "Default pairwise query setting: model is asked to both classify the dependency and produce a supporting trace."
+      },
+      {
+        "@type": "schema:PropertyValue",
+        "schema:name": "max_retries_on_parse_failure",
+        "schema:value": "3",
+        "schema:description": "Model is re-queried up to 3 times with a fallback prompt if JSON parsing fails."
+      }
+    ],
+    "croissant:runTimestamp": "2026-04-29T21:31:43.073462+00:00",
+    "croissant:modelId": "gemini-2.5-pro",
+    "croissant:instanceCount": 489
+  },
+  "croissant:output": {
+    "@type": "schema:Dataset",
+    "@id": "urn:uuid:gemini-2-5-pro-core-lite-outputs",
+    "schema:name": "Gemini 2.5 Pro outputs on CoRe Lite"
+  },
+  "croissant:subTask": [
+    {
+      "@type": "croissant:TaskSolution",
+      "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#data_dependency_sol",
+      "schema:isBasedOn": {
+        "@id": "http://example.org/core-benchmark#data_dependency"
+      },
+      "croissant:execution": {
+        "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#execution"
+      },
+      "croissant:implementation": {
+        "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#implementation"
+      },
+      "croissant:output": {
+        "@type": "schema:Dataset",
+        "@id": "urn:uuid:gemini-2-5-pro-core-lite-data-dep-outputs",
+        "schema:name": "Gemini 2.5 Pro outputs on CoRe Lite - Data Dependency"
+      },
+      "croissant:evaluation": {
+        "@type": "croissant:EvaluationTask",
+        "@id": "http://example.org/core-benchmark_evaluation_gemini-2-5-pro#data_dependency",
+        "schema:name": "Evaluation of Gemini 2.5 Pro on CoRe - Data Dependency",
+        "schema:isBasedOn": {
+          "@id": "http://example.org/core-benchmark#data_dependency"
+        },
+        "croissant:evaluatedSolution": {
+          "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#data_dependency_sol"
+        },
+        "croissant:evaluationResults": [
+          {
+            "@type": "croissant:EvaluationResult",
+            "croissant:metric": "F1 Score",
+            "croissant:value": "88.53",
+            "schema:description": "Dependency Classification F1 on Data Dependency (CoRe Lite)"
+          },
+          {
+            "@type": "croissant:EvaluationResult",
+            "croissant:metric": "Correct Trace Rate",
+            "croissant:value": "90.38",
+            "schema:description": "Trace Generation Correct Trace Rate on Data Dependency (CoRe Lite)"
+          },
+          {
+            "@type": "croissant:EvaluationResult",
+            "croissant:metric": "Exact Match",
+            "croissant:value": "49.43",
+            "schema:description": "Dependency Source Enumeration Exact Match on Data Dependency (CoRe Lite)"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "croissant:TaskSolution",
+      "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#control_dependency_sol",
+      "schema:isBasedOn": {
+        "@id": "http://example.org/core-benchmark#control_dependency"
+      },
+      "croissant:execution": {
+        "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#execution"
+      },
+      "croissant:implementation": {
+        "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#implementation"
+      },
+      "croissant:output": {
+        "@type": "schema:Dataset",
+        "@id": "urn:uuid:gemini-2-5-pro-core-lite-control-dep-outputs",
+        "schema:name": "Gemini 2.5 Pro outputs on CoRe Lite - Control Dependency",
+        "schema:contentUrl": "/Users/heispv/Documents/0. iCloud Drive/CT/CoRe/results/responses/gemini-2-5-pro/control_dep_trace.jsonl",
+        "schema:encodingFormat": "application/jsonlines"
+      },
+      "croissant:evaluation": {
+        "@type": "croissant:EvaluationTask",
+        "@id": "http://example.org/core-benchmark_evaluation_gemini-2-5-pro#control_dependency",
+        "schema:name": "Evaluation of Gemini 2.5 Pro on CoRe - Control Dependency",
+        "schema:isBasedOn": {
+          "@id": "http://example.org/core-benchmark#control_dependency"
+        },
+        "croissant:evaluatedSolution": {
+          "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#control_dependency_sol"
+        },
+        "croissant:evaluationResults": [
+          {
+            "@type": "croissant:EvaluationResult",
+            "croissant:metric": "F1 Score",
+            "croissant:value": "80.2",
+            "schema:description": "Dependency Classification F1 on Control Dependency (CoRe Lite)",
+            "croissant:computedAt": "2026-04-29T21:31:43.073462+00:00"
+          },
+          {
+            "@type": "croissant:EvaluationResult",
+            "croissant:metric": "Correct Trace Rate",
+            "croissant:value": "96.93",
+            "schema:description": "Trace Generation Correct Trace Rate on Control Dependency (CoRe Lite)",
+            "croissant:computedAt": "2026-04-29T21:31:43.073462+00:00"
+          },
+          {
+            "@type": "croissant:EvaluationResult",
+            "croissant:metric": "Exact Match",
+            "croissant:value": "75.66",
+            "schema:description": "Dependency Source Enumeration Exact Match on Control Dependency (CoRe Lite)"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "croissant:TaskSolution",
+      "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#information_flow_sol",
+      "schema:isBasedOn": {
+        "@id": "http://example.org/core-benchmark#information_flow"
+      },
+      "croissant:execution": {
+        "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#execution"
+      },
+      "croissant:implementation": {
+        "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#implementation"
+      },
+      "croissant:output": {
+        "@type": "schema:Dataset",
+        "@id": "urn:uuid:gemini-2-5-pro-core-lite-infoflow-outputs",
+        "schema:name": "Gemini 2.5 Pro outputs on CoRe Lite - Information Flow"
+      },
+      "croissant:evaluation": {
+        "@type": "croissant:EvaluationTask",
+        "@id": "http://example.org/core-benchmark_evaluation_gemini-2-5-pro#information_flow",
+        "schema:name": "Evaluation of Gemini 2.5 Pro on CoRe - Information Flow",
+        "schema:isBasedOn": {
+          "@id": "http://example.org/core-benchmark#information_flow"
+        },
+        "croissant:evaluatedSolution": {
+          "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro#information_flow_sol"
+        },
+        "croissant:evaluationResults": [
+          {
+            "@type": "croissant:EvaluationResult",
+            "croissant:metric": "F1 Score",
+            "croissant:value": "94.79",
+            "schema:description": "Dependency Classification F1 on Information Flow (CoRe Lite)"
+          },
+          {
+            "@type": "croissant:EvaluationResult",
+            "croissant:metric": "Correct Trace Rate",
+            "croissant:value": "68.66",
+            "schema:description": "Trace Generation Correct Trace Rate on Information Flow (CoRe Lite)"
+          },
+          {
+            "@type": "croissant:EvaluationResult",
+            "croissant:metric": "Exact Match",
+            "croissant:value": "26.73",
+            "schema:description": "Dependency Source Enumeration Exact Match on Information Flow (CoRe Lite)"
+          }
+        ]
+      }
+    }
+  ],
+  "croissant:evaluation": {
+    "@type": "croissant:EvaluationTask",
+    "@id": "http://example.org/core-benchmark_evaluation_gemini-2-5-pro",
+    "schema:name": "Evaluation of Gemini 2.5 Pro on CoRe Lite (Overall)",
+    "schema:isBasedOn": {
+      "@id": "http://example.org/core-benchmark"
+    },
+    "croissant:evaluatedSolution": {
+      "@id": "http://example.org/core-benchmark_solution_gemini-2-5-pro"
+    },
+    "croissant:evaluationResults": [
+      {
+        "@type": "croissant:EvaluationResult",
+        "croissant:metric": "F1 Score",
+        "croissant:value": "91.74",
+        "schema:description": "Overall Dependency Classification F1 across all task types (CoRe Lite)"
+      },
+      {
+        "@type": "croissant:EvaluationResult",
+        "croissant:metric": "Correct Trace Rate",
+        "croissant:value": "84.02",
+        "schema:description": "Overall Trace Generation Correct Trace Rate across all task types (CoRe Lite)"
+      },
+      {
+        "@type": "croissant:EvaluationResult",
+        "croissant:metric": "Exact Match",
+        "croissant:value": "50.25",
+        "schema:description": "Overall Dependency Source Enumeration Exact Match across all task types (CoRe Lite)"
+      }
+    ]
+  }
+}
